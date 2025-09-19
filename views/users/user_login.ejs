@@ -1,0 +1,193 @@
+<% layout("/layouts/boilerplate") %>
+    <style>
+        /* body {
+            background-color: #151d2f;
+            position: relative;
+             display: flex;
+    flex-direction: column;
+        }
+
+        .login {
+            align-items: center;
+            height: 60vh;
+            width: 140vh;
+            background-color: white;
+            /* position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%); */
+        /* box-shadow: 2px 2px 2px black;
+        flex: 1;
+        margin-top: 15vh;
+        margin-left: 20vh;
+        padding-top: 10vh;
+
+        }
+
+        .login-img {
+            background-image: url(/magical-mountains-landscape-collage.jpg);
+            z-index: 2;
+        }
+
+
+        h3 {
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        .needs-validation {
+            margin: 0 14rem;
+            border-radius: 1rem;
+            padding: 0 2rem 2rem 2rem;
+        }
+
+        .col-sm-12 {
+            padding: 0.5rem;
+        } */
+        
+         .logg{
+            
+            
+            background: url("/css/magical-mountains-landscape-collage.jpg");
+            
+            
+        }
+       
+        .wrapper{
+            
+            width:20rem ;
+            height: 23rem;
+            background: transparent;
+            /* border: 2px solid #2d3250; */
+            border-radius: 2rem;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 0 2rem rgba(0,0, 0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        .wrapper .form-box{
+            width: 100%;
+            padding: 2rem;
+        }
+
+        .form-box{
+           font-size:1em;
+           color: white ; 
+           text-align: center;
+        }
+        
+        .input-box{
+            position: relative;
+            width: 100%;
+            height: 2.2rem ;
+            border-bottom: 2px solid white ;
+            margin: 1rem 0;
+        }
+
+        .input-box label{
+            position: absolute;
+            top: 50%;
+            left: 0.5rem;
+            transform: translateY(-50%);
+            font-size: 0.7em;
+            color:  white;
+            font-weight: 500;
+            pointer-events: none;
+            transition: .2s;
+        }
+
+        .input-box input:focus~label,
+        .input-box input:valid~label{
+            top: -5px;
+        }
+
+
+        .input-box input{
+            width: 100%;
+            height: 100%;
+            background:transparent ;
+            border: none;
+            outline: none;
+            font-size: 1em;
+            font-weight: 600;
+            padding: 0 1rem 0 0.5rem;
+        }
+
+        .input-box .icon{
+            position: absolute ;
+            right: 1rem;
+            line-height: 30px;
+        }
+
+        .remember-forgot{
+            font-size: 0.9em;
+            font-weight: 500;
+            margin: -15px 0 15px;
+            display: flex;
+            justify-content:space-between;
+        }
+    </style>
+
+    <body >
+        <!-- <div class="login">
+            <div class="inside-login">
+            <h3>Log In </h3>
+            <form method="post" action="/user/user_login" novalidate class="needs-validation">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label for="">Username</label>
+                        <input type="text" class="form-control" name="username" placeholder="enter Username" required>
+                        <div class="valid-feedback">correct</div>
+                        <div class="invalid-feedback">invalid title</div>
+                    </div>
+
+
+                    <div class="col-sm-12">
+                        <label for="">
+                            Password
+                        </label>
+                        <input type="password" class="form-control" name="password" placeholder="enter Password"
+                            required>
+                        <div class="valid-feedback">correct</div>
+                        <div class="invalid-feedback">invalid price</div>
+                    </div>
+                </div>
+                <button class="btn btn-primary">log in</button>
+            </form>
+        </div>
+        
+            <img src="/magical-mountains-landscape-collage.jpg" alt="">
+        
+        </div> -->
+
+        <div class="logg">
+            <div class="wrapper">
+                <div class="form-box login">
+                    <h2>Login</h2>
+                    <form action="#">
+                        <div class="input-box">
+                            <span class="icon"><i class="fa-solid fa-user"></i></span>
+                            <input type="text" required>
+                            <label for="">Username</label>
+                        </div>
+                        <div class="input-box">
+                            <span class="icon"><i class="fa-solid fa-lock"></i></span>
+                            <input type="password" required>
+                            <label for="">Password</label>
+                        </div>
+                        <div class="remeber-forget">
+                            <label for=""><input type="checkbox">Remember me</label>
+                            <a href="#">Forgot Password</a>
+                        </div>
+                        <button type="submit" class="btn">Login</button>
+                        <div class="login-register">
+                            <p>Don't have account?<a href="#" class="register-link">Register</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </body>

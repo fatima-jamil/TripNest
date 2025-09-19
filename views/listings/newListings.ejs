@@ -1,0 +1,86 @@
+<% layout("/layouts/boilerplate") %>
+    <style>
+        h3{
+            margin-top:1rem  ;
+            text-align: center;
+        }
+        .needs-validation{
+            margin: 0 14rem;
+            border-radius: 1rem;
+            padding: 0 2rem 2rem 2rem;
+        }
+        .col-sm-12{
+            padding: 0.5rem;
+        }
+    </style>
+    <body>
+        <h3>Add new listing:</h3>
+        <form method="post" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
+            <div class="row">
+                <div class="col-sm-12">
+                    <label for="">Title</label>
+                    <input type="text" class="form-control" name="listings[title]" placeholder="enter title"
+                            required>
+                    <div class="valid-feedback">correct</div>  
+                    <div class="invalid-feedback">invalid title</div>     
+                </div>
+                <div class="col-sm-12">
+                    <label for="">
+                        Description
+                    </label>
+                    <input type="text" class="form-control" name="listings[description]"
+                            placeholder="enter description" required>
+                            <div class="valid-feedback">correct</div>  
+                            <div class="invalid-feedback">invalid description</div>       
+                </div>
+
+                <div class="col-sm-12">
+                    <label for="">
+                        Price
+                    </label>
+                    <input type="text" class="form-control" name="listings[price]" placeholder="enter price"
+                            pattern="[0-9]+" required>
+                            <div class="valid-feedback">correct</div> 
+                            <div class="invalid-feedback">invalid price</div>
+                </div>
+
+                <div class="col-sm-12">
+                    <label for="">
+                        Upload Image
+                    </label>
+                    <input type="file" class="form-control" name="listings[image]" placeholder="enter image url">
+                            <div class="valid-feedback">correct</div> 
+                            <div class="invalid-feedback">invalid image url</div>
+                </div>
+
+                <div class="col-sm-12">
+                    <label for="">
+                        Location
+                    </label>
+                    <input type="text" class="form-control" name="listings[location]" placeholder="enter location"
+                            required>
+                            <div class="valid-feedback">correct</div> 
+                            <div class="invalid-feedback">invalid location</div>
+                </div>
+                <div class="col-sm-12">
+                    <label for="">
+                        Country
+                    </label>
+                    <input type="text" class="form-control" name="listings[country]" placeholder="enter country"
+                            required>
+                            <div class="valid-feedback">correct</div> 
+                            <div class="invalid-feedback">invalid country name</div> 
+                </div>
+            </div>
+            <button class="btn btn-primary">submit</button>
+        </form>
+
+
+
+
+
+
+
+
+
+    </body>

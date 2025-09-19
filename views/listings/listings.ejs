@@ -1,0 +1,178 @@
+<% layout("/layouts/boilerplate") %>
+
+<style>
+    #filters{
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+    .filter{
+        text-align: center;
+        margin-right: 2.2rem;
+        margin-top: 2.2rem;
+        opacity: 0.7;
+        
+    }
+    .filter p{
+        font-size: 0.8rem;
+        font-weight: bold;
+    }
+    .filter:hover{
+        opacity: 1;
+        cursor: pointer;
+    }
+    .tax-info{
+        display: none;
+    }
+    .tax-switch{
+        border: 1px solid black;
+        border-radius: 1rem;
+        height: 2.7rem;
+        display: flex;
+        align-items: center;
+        padding: 1rem;
+        
+    }
+</style>
+    <body>
+        <div id="filters">
+            <div class="filter">
+                <div>
+                    <i class="fa-solid fa-fire"></i>
+                </div>
+                <p>
+                    Trending
+                </p>
+            </div>
+            <div class="filter">
+                <div>
+                    <i class="fa-solid fa-umbrella-beach"></i>
+                </div>
+                <p>
+                   Tropical
+                </p>
+            </div>
+            <div class="filter">
+                <div>
+                    <i class="fa-solid fa-person-swimming"></i>
+                </div>
+                <p>
+                    Amazing Pools
+                </p>
+            </div>
+            <div class="filter">
+                <div>
+                    <i class="fa-solid fa-snowflake"></i>
+                </div>
+                <p>
+                    Arctic
+                </p>
+            </div>
+            <div class="filter">
+                <div>
+                    <i class="fa-solid fa-water"></i>
+                </div>
+                <p>
+                    Lakefront
+                </p>
+            </div>
+            <div class="filter">
+                <div>
+                    <i class="fa-solid fa-tent"></i>
+                </div>
+                <p>
+                    Camping
+                </p>
+            </div>
+            <div class="filter">
+                <div>
+                    <i class="fa-solid fa-mug-hot"></i>
+                </div>
+                <p>
+                    Bed & breakfast
+                </p>
+            </div>
+            
+            <div class="filter">
+                <div>
+                    <i class="fa-solid fa-city"></i>
+                </div>
+                <p>
+                    Iconic cities
+                </p>
+            </div>
+            <div class="filter">
+                <div>
+                    <i class="fa-solid fa-bed"></i>
+                </div>
+                <p>
+                    Rooms
+                </p>
+            </div>
+            <div class="filter">
+                <div>
+                    <i class="fa-solid fa-mountain-city"></i>
+                </div>
+                <p>
+                    Mountain city
+                </p>
+            </div>
+            <div class="filter">
+                <div>
+                    <i class="fa-solid fa-key"></i>
+                </div>
+                <p>
+                    New
+                </p>
+            </div>
+            <div class="tax-switch">
+                <div class="form-check-reverse form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault">
+                    <label class="form-check-label" for="flexSwitchCheckDefault">Display total after taxes</label>
+                  </div>
+            </div>
+        </div>
+        <hr>
+        <div class="row">
+            <% for(let listing of listings){ %>
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="card">
+                        <a href="/listings/<%= listing._id %>">
+                            <img src="<%= listing.image.url  %>" class="card-img-top" alt="">
+                            <div class="card-body">
+                                <h5 class="card-title"><%= listing.location %>, <%= listing.country %></h5>
+                                <p class="card-text">
+                                    <%= listing.title %>
+                                </p>
+                                <p class="card-text" style="color: black;"> <b> &#8377; <%= listing.price.toLocaleString("en-in") %></b>/night  <i class="tax-info">&nbsp; +18% tax </i>
+                                </p>
+                                
+
+                            </div>
+                        </a>
+                    </div>
+
+                </div>
+                <!-- <li></li> -->
+
+                <% } %>
+
+        </div>
+        <!-- <form action="/listings/new">
+            <button>create new listing</button>
+        </form> -->
+    </body>
+    <script>
+        let taxSwitch =  document.getElementById("flexSwitchCheckDefault");
+        taxSwitch.addEventListener("click", ()=>{
+           let taxInfo = document.getElementsByClassName("tax-info");
+           for(info of taxInfo){
+            if(info.style.display != "inline"){
+                info.style.display = "inline";
+            }
+            else{
+                info.style.display = "none";
+            }
+           } 
+        });
+    </script>

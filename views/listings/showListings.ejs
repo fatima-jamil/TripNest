@@ -1,0 +1,48 @@
+<% layout("/layouts/boilerplate") %>
+
+<body>
+    <h3><%= listings.title %></h3>
+    <ul>
+        <li><img src="<%= listings.image.url %>" alt=""></li>
+        <i>Owned by: <%= listings.owner.username %></i> <br>
+        <li><%= listings.description %></li>
+        <li>&#8377; $<%= listings.price.toLocaleString("en-in") %></li>
+        <li><%= listings.location %></li>
+        <li><%= listings.country %></li>
+        <% if(currUser && currUser._id.equals(listings.owner._id)){ %>
+        <a class="btn btn-primary" href="/listings/<%=listings._id %>/edit">edit</a>
+        <form method="post" action="/listings/<%=listings._id %>?_method=DELETE">
+            <button class="btn btn-danger">delete</button>
+        </form>
+        <% } %>
+
+    </ul>
+    <% if(currUser){ %>
+    <a class="btn btn-warning" href="/listings/<%=listings._id %>/review">Review</a>
+    <% } %>
+<hr>
+    
+    <div class="review">
+        <h4>Reviews</h4>
+         
+         <ul>
+           <%  for(let review of listings.reviews){ %> 
+            @<%= review.author.username %>
+            
+            <p class="starability-result" data-rating= <%= review.rating %>>
+              </p>
+            <h4>comment: </h4><%= review.comment %>
+            <form method="post" action="/listings/<%= listings._id  %>/review/<%= review._id  %>?_method=DELETE">
+                <button>Delete</button>
+            </form>
+            <hr>
+
+            <% } %>
+         </ul>
+      
+
+    </div>
+    
+   
+</body>
+

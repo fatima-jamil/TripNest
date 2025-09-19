@@ -1,0 +1,123 @@
+.full{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.bod{
+    flex: 1 !important;
+}
+/* navbar */
+nav{
+    box-shadow: 1px 1px 5px  black !important;
+    padding: 1.1rem 0.7rem !important;
+    background-color: white;
+}
+.navbar-brand{
+ 
+  font-family: "Roboto Serif", serif !important;
+  font-optical-sizing: auto !important;
+  font-weight: 500 !important;
+  font-size: 2rem !important;
+  color:  #424769 !important;
+}
+
+.collapse{
+    display: flex !important;
+    justify-content: center !important;
+}
+.navbar-nav{
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    background-color: white !important;
+    border-radius: 1.2rem !important;
+    box-shadow: 2px 2px 4px  rgb(172, 172, 172) !important;
+    transition: 0.2s;
+}
+.navbar-nav:hover{
+    box-shadow: 3px 3px 7px  rgb(65, 64, 64) !important;
+}
+.nav-link{
+    margin:  0 1rem  !important;
+}
+
+.search{
+    color: white !important;
+    display:flex !important;
+    justify-content: center;
+    align-items: center;
+    height: 2rem;
+    width: 2rem;
+    background-color: #424769 !important;
+    border-radius: 60%;
+    margin: 0 !important;
+    margin-right: 0.2rem !important;
+    
+}
+
+.line{
+    height: 1.2rem;
+    width: 0.8px;
+    background-color: #6b6b6b;
+    
+}
+
+.nav-right{
+    display: flex !important;
+    align-items: center;
+    justify-content: space-evenly;
+    background-color: white !important;
+    border-radius: 1.2rem !important;
+    border:1px solid #dddddd ;
+    padding: 0.3rem 0.5rem;
+    transition: 0.2s;
+}
+
+.nav-right:hover{
+    box-shadow: 2px 2px 4px  rgb(76, 76, 76) !important;
+}
+.nav-right .nav-link{
+    margin: 0 0.4rem 0 0.4rem !important;
+    
+}
+
+.nav-right .nav-link .fa-bars{
+    font-size: 1.1rem;
+}
+.nav-right .nav-link .fa-user-circle{
+    font-size: 1.5rem;
+    margin-top: 0.15rem;
+    color: #717171
+}
+
+/* listings */
+
+.row{
+    padding-top:  1rem !important;
+}
+.card{
+    border-radius: 1rem !important;
+    margin: 0.3rem !important;
+    position: relative;
+}
+.card a{
+    text-decoration: none;
+    color: black;
+}
+.card-img-top{
+    height: 20rem !important;
+    border-radius: 1rem !important;
+
+}
+.card-title{
+    font-size: 1.08rem;
+    padding-right: 10px;
+    white-space: nowrap; /* Prevent text from wrapping */
+    overflow: hidden; /* Hide the overflow text */
+    text-overflow: ellipsis;
+}
+
+.card-text{
+    color: #6b6b6b;
+    
+}

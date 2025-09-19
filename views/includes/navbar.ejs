@@ -1,0 +1,53 @@
+
+
+<nav class="navbar navbar-expand-md bg-body-light sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/"><!-- <i class="fa-solid fa-earth-americas"></i>--><i class="fa-solid fa-hotel"></i>
+      TripNest</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+      aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav">
+        <a class="nav-link " href="/">Home</a>
+        <div class="line"></div>
+        <a class="nav-link" href="/listings">Explore</a>
+        <div class="line"></div>
+        <a class="nav-link" href="/listings/new">Add Listing</a>
+        <a class="nav-link search" href="#"><i class="fa-solid fa-magnifying-glass"></i></a>
+        
+      </div>
+    </div>
+    
+  
+      <!-- <div  class="nav-right dropdown"  type="button" data-bs-toggle="dropdown" aria-expanded="false">
+        <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <a class="nav-link "  href="#"><i class="fa-solid fa-bars"></i></a>
+        <a class="nav-link "  href="#"><i class="fa fa-user-circle"></i></a>
+        </button>
+        <div class="dropdown-menu">
+          <a class="dropdown-item" href="/user/user_signup">Sign Up</a>
+          <a class="dropdown-item" href="/user/user_login">Log In</a>
+          <a class="dropdown-item" href="/user/user_logout">Log Out</a>
+        </div>
+      </div> -->
+      
+      <div class="nav-right nav-item dropdown">
+        <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+          <i class="fa fa-user-circle"></i>
+        </a>
+        <ul class="dropdown-menu">
+          <% if(!currUser){ %>
+          <li><a class="dropdown-item" href="/user/user_signup">Sign Up</a></li>
+          <li><a class="dropdown-item" href="/user/user_login">log In</a></li>
+          <% } %>
+          <% if(currUser){ %>
+          <li><a class="dropdown-item" href="/user/user_logout">Log Out</a></li>
+          <% } %>
+        </ul>
+      </div>
+
+</div>
+</nav>
